@@ -36,3 +36,4 @@ __pycache__/
 .Rhistory
 .DS_Store
 *(copy)*
+.vscode/

@@ -12,6 +12,10 @@ LEIPZIG_WORDS_FILES: Dict[str, Path] = {
     "mr": Path("resources/mar_newscrawl_2016_1M-words.txt"),
 }
 
+WORDFREQ_LANG_MAP: Dict[str, str] = {
+    "no": "nb",
+}
+
 
 def load_leipzig_frequencies(words_path: Path) -> Tuple[Dict[str, int], int]:
     """
@@ -63,12 +67,13 @@ def compute_word_complexity(
 ) -> pd.DataFrame:
     """
     Add word-level lexical complexity columns to a transcript DataFrame.
-    Uses Leipzig Corpora word lists for `af` and `mr`, and `wordfreq` for all
-    other supported languages.
+    Uses Leipzig Corpora word lists for `af` and `mr`, and `wordfreq` (with
+    `no` mapped to `nb`) for all other Study I languages.
     """
     out = df.copy()
     use_leipzig = lang in LEIPZIG_WORDS_FILES
-    has_wordfreq = lang in available_languages()
+    wf_lang = WORDFREQ_LANG_MAP.get(lang, lang)
+    has_wordfreq = wf_lang in available_languages()
 
     leipzig_counts: Dict[str, int] = {}
     leipzig_total = 0
@@ -102,10 +107,10 @@ def compute_word_complexity(
             surprisal_surface.append(s_surf)
             surprisal_lemma.append(s_lem)
         elif has_wordfreq:
-            zipf_surface.append(zipf_frequency(tok, lang))
-            zipf_lemma.append(zipf_frequency(lem, lang))
-            p_surf = word_frequency(tok, lang, minimum=min_freq)
-            p_lem = word_frequency(lem, lang, minimum=min_freq)
+            zipf_surface.append(zipf_frequency(tok, wf_lang))
+            zipf_lemma.append(zipf_frequency(lem, wf_lang))
+            p_surf = word_frequency(tok, wf_lang, minimum=min_freq)
+            p_lem = word_frequency(lem, wf_lang, minimum=min_freq)
             surprisal_surface.append(-math.log2(p_surf))
             surprisal_lemma.append(-math.log2(p_lem))
         else:
@@ -161,15 +166,18 @@ def summarize_passage_complexity(
     n_types_surf = len(set(surf_tokens))
     n_types_lem = len(set(lem_tokens))
 
+    wf_lang = WORDFREQ_LANG_MAP.get(lang, lang)
+    has_wordfreq = wf_lang in available_languages()
+
     if lang in LEIPZIG_WORDS_FILES:
         freq_source = "leipzig_corpora"
-    elif lang in available_languages():
+    elif has_wordfreq:
         freq_source = "wordfreq"
     else:
         freq_source = "none"
 
     return {
-        "wordfreq_supported": lang in available_languages(),
+        "wordfreq_supported": has_wordfreq,
         "frequency_source": freq_source,
         "num_tokens": n_tokens,
         "num_types_surface": n_types_surf,

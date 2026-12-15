@@ -1,10 +1,59 @@
 import math
 from collections import Counter
-from typing import Dict, List
+from pathlib import Path
+from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
 from wordfreq import available_languages, word_frequency, zipf_frequency
+
+LEIPZIG_WORDS_FILES: Dict[str, Path] = {
+    "af": Path("resources/afr_mixed_2019_1M-words.txt"),
+    "mr": Path("resources/mar_newscrawl_2016_1M-words.txt"),
+}
+
+
+def load_leipzig_frequencies(words_path: Path) -> Tuple[Dict[str, int], int]:
+    """
+    Load a Leipzig Corpora `*-words.txt` file (tab-separated: word_id, word, freq)
+    into a case-folded {token: total_count} dictionary and total corpus token count.
+    """
+    if not words_path.exists():
+        raise FileNotFoundError(f"Leipzig frequency file not found: {words_path}")
+
+    counts: Dict[str, int] = {}
+    total_tokens = 0
+
+    with open(words_path, "r", encoding="utf-8") as f:
+        for line in f:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) < 3:
+                continue
+            token = parts[1].strip().lower()
+            if not token:
+                continue
+            freq = int(parts[2])
+            counts[token] = counts.get(token, 0) + freq
+            total_tokens += freq
+
+    return counts, total_tokens
+
+
+def _leipzig_metrics(
+    token: str,
+    counts: Dict[str, int],
+    total_tokens: int,
+    min_freq: float,
+) -> Tuple[float, float]:
+    """Return (zipf_frequency, surprisal_bits) matching wordfreq's definitions."""
+    count = counts.get(token, 0)
+    if count <= 0 or total_tokens <= 0:
+        return 0.0, -math.log2(min_freq)
+
+    p_raw = count / total_tokens
+    zipf_val = max(0.0, math.log10(p_raw) + 9.0)
+    surprisal_val = -math.log2(max(p_raw, min_freq))
+    return zipf_val, surprisal_val
 
 
 def compute_word_complexity(
@@ -14,10 +63,17 @@ def compute_word_complexity(
 ) -> pd.DataFrame:
     """
     Add word-level lexical complexity columns to a transcript DataFrame.
-    Sets corpus frequency/surprisal to NaN if `lang` is not in `wordfreq` (e.g., af, mr).
+    Uses Leipzig Corpora word lists for `af` and `mr`, and `wordfreq` for all
+    other supported languages.
     """
     out = df.copy()
+    use_leipzig = lang in LEIPZIG_WORDS_FILES
     has_wordfreq = lang in available_languages()
+
+    leipzig_counts: Dict[str, int] = {}
+    leipzig_total = 0
+    if use_leipzig:
+        leipzig_counts, leipzig_total = load_leipzig_frequencies(LEIPZIG_WORDS_FILES[lang])
 
     char_lengths = []
     zipf_surface = []
@@ -38,20 +94,25 @@ def compute_word_complexity(
         lem = (row.lemma or tok).lower()
         char_lengths.append(len(tok))
 
-        if not has_wordfreq:
+        if use_leipzig:
+            z_surf, s_surf = _leipzig_metrics(tok, leipzig_counts, leipzig_total, min_freq)
+            z_lem, s_lem = _leipzig_metrics(lem, leipzig_counts, leipzig_total, min_freq)
+            zipf_surface.append(z_surf)
+            zipf_lemma.append(z_lem)
+            surprisal_surface.append(s_surf)
+            surprisal_lemma.append(s_lem)
+        elif has_wordfreq:
+            zipf_surface.append(zipf_frequency(tok, lang))
+            zipf_lemma.append(zipf_frequency(lem, lang))
+            p_surf = word_frequency(tok, lang, minimum=min_freq)
+            p_lem = word_frequency(lem, lang, minimum=min_freq)
+            surprisal_surface.append(-math.log2(p_surf))
+            surprisal_lemma.append(-math.log2(p_lem))
+        else:
             zipf_surface.append(np.nan)
             zipf_lemma.append(np.nan)
             surprisal_surface.append(np.nan)
             surprisal_lemma.append(np.nan)
-            continue
-
-        zipf_surface.append(zipf_frequency(tok, lang))
-        zipf_lemma.append(zipf_frequency(lem, lang))
-
-        p_surf = word_frequency(tok, lang, minimum=min_freq)
-        p_lem = word_frequency(lem, lang, minimum=min_freq)
-        surprisal_surface.append(-math.log2(p_surf))
-        surprisal_lemma.append(-math.log2(p_lem))
 
     out["char_length"] = char_lengths
     out["zipf_surface"] = zipf_surface
@@ -100,8 +161,16 @@ def summarize_passage_complexity(
     n_types_surf = len(set(surf_tokens))
     n_types_lem = len(set(lem_tokens))
 
+    if lang in LEIPZIG_WORDS_FILES:
+        freq_source = "leipzig_corpora"
+    elif lang in available_languages():
+        freq_source = "wordfreq"
+    else:
+        freq_source = "none"
+
     return {
         "wordfreq_supported": lang in available_languages(),
+        "frequency_source": freq_source,
         "num_tokens": n_tokens,
         "num_types_surface": n_types_surf,
         "num_types_lemma": n_types_lem,

@@ -136,7 +136,8 @@ def compute_word_concreteness_translated(
         src_words: List[str] = sent_df["clean_token"].tolist()
         if not src_words:
             continue
-
+        # 1. CONTEXT: Translate the whole sentence at once
+        # so NLLB-200 uses surrounding words to pick the right English meaning.
         sent_text = " ".join(src_words)
         inputs = tokenizer(sent_text, return_tensors="pt", truncation=True).to(device)
         with torch.no_grad():
@@ -147,6 +148,9 @@ def compute_word_concreteness_translated(
         if not en_text:
             continue
 
+        # 2. FORM TRANSFORMATION (LEMMATIZATION): Run English Stanza on the
+        # translated sentence to turn inflected forms ("coming") into base lemmas ("come")
+        # and tag parts of speech (NOUN, VERB, ADJ, ADV).
         en_doc = nlp_en(en_text)
         en_tokens = [w for s in en_doc.sentences for w in s.words]
         if not en_tokens:
@@ -154,11 +158,15 @@ def compute_word_concreteness_translated(
         en_words = [w.text for w in en_tokens]
         en_lemmas = [(w.lemma or w.text).lower() for w in en_tokens]
 
+        # 3. WORD TRACKING: Align original word positions (s_idx) to English
+        # word positions (e_idx) so we know which translated word belongs to which source word.
         pairs = aligner.get_word_aligns(src_words, en_words)["itermax"]
         src_to_en: Dict[int, List[int]] = defaultdict(list)
         for s_idx, e_idx in pairs:
             src_to_en[s_idx].append(e_idx)
 
+        # 4. CONCRETENESS LOOKUP: Look up the English lemma in the Brysbaert dictionary
+        # (ignoring function words) and average if one source word maps to multiple English words.
         for local_i, r_idx in enumerate(row_indices):
             if not out.loc[r_idx, "is_content_word"]:
                 continue

@@ -4,7 +4,7 @@ from typing import Dict, List
 
 import numpy as np
 import pandas as pd
-from wordfreq import word_frequency, zipf_frequency
+from wordfreq import available_languages, word_frequency, zipf_frequency
 
 
 def compute_word_complexity(
@@ -14,9 +14,10 @@ def compute_word_complexity(
 ) -> pd.DataFrame:
     """
     Add word-level lexical complexity columns to a transcript DataFrame.
-    Expects columns: 'clean_token', 'lemma', 'is_word'.
+    Sets corpus frequency/surprisal to NaN if `lang` is not in `wordfreq` (e.g., af, mr).
     """
     out = df.copy()
+    has_wordfreq = lang in available_languages()
 
     char_lengths = []
     zipf_surface = []
@@ -35,12 +36,18 @@ def compute_word_complexity(
 
         tok = row.clean_token.lower()
         lem = (row.lemma or tok).lower()
-
         char_lengths.append(len(tok))
+
+        if not has_wordfreq:
+            zipf_surface.append(np.nan)
+            zipf_lemma.append(np.nan)
+            surprisal_surface.append(np.nan)
+            surprisal_lemma.append(np.nan)
+            continue
+
         zipf_surface.append(zipf_frequency(tok, lang))
         zipf_lemma.append(zipf_frequency(lem, lang))
 
-        # Clamp minimum probability to avoid -log2(0) = inf on out-of-vocabulary items
         p_surf = word_frequency(tok, lang, minimum=min_freq)
         p_lem = word_frequency(lem, lang, minimum=min_freq)
         surprisal_surface.append(-math.log2(p_surf))
@@ -81,8 +88,9 @@ def compute_shannon_entropy(tokens: List[str]) -> float:
 
 def summarize_passage_complexity(
     df: pd.DataFrame,
+    lang: str = "en",
     mattr_window: int = 50,
-) -> Dict[str, float]:
+) -> Dict[str, object]:
     """Compute passage-level lexical complexity summary metrics."""
     valid = df[df["is_word"]].copy()
     surf_tokens = valid["clean_token"].str.lower().tolist()
@@ -93,6 +101,7 @@ def summarize_passage_complexity(
     n_types_lem = len(set(lem_tokens))
 
     return {
+        "wordfreq_supported": lang in available_languages(),
         "num_tokens": n_tokens,
         "num_types_surface": n_types_surf,
         "num_types_lemma": n_types_lem,

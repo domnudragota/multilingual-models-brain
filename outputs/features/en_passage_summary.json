@@ -20,13 +20,13 @@
   "surprisal_surface_sd": 4.533602985648532,
   "surprisal_lemma_mean": 10.132757550422568,
   "surprisal_lemma_sd": 4.532023690913739,
-  "content_word_count": 326,
-  "concreteness_matched_count": 312,
-  "concreteness_coverage": 0.9570552147239264,
+  "conc_content_word_count": 326,
+  "conc_matched_count": 312,
+  "conc_coverage": 0.9570552147239264,
   "conc_raw_mean": 3.1799358974358976,
   "conc_raw_sd": 1.0569092821071904,
   "conc_norm_mean": 0.5449839743589744,
   "conc_norm_sd": 0.2642273205267976,
-  "pct_high_concrete": 0.358974358974359,
-  "pct_abstract": 0.266025641025641
+  "conc_pct_high_concrete": 0.358974358974359,
+  "conc_pct_abstract": 0.266025641025641
 }

@@ -8,7 +8,7 @@ import pandas as pd
 import stanza
 
 from linguistic_features.concreteness import (
-    compute_word_concreteness,
+    compute_word_concreteness_native,
     load_brysbaert_norms,
     summarize_passage_concreteness,
 )
@@ -18,45 +18,17 @@ from linguistic_features.lexical_complexity import (
 )
 
 PUNCT_CHARS = string.punctuation + "“”‘’—–…«»"
+TRANSCRIPT_PATH = Path("transcribed/en.csv")
 EN_NORMS_PATH = Path("resources/Concreteness_ratings_Brysbaert_et_al_BRM.xlsx")
 
 
-def find_english_transcript(transcribed_dir: Path) -> Path:
-    """Locate the English transcript CSV in transcribed/."""
-    for candidate in ["English.csv", "english.csv", "en.csv", "eng.csv"]:
-        path = transcribed_dir / candidate
-        if path.exists():
-            return path
-
-    matches = [
-        p
-        for p in transcribed_dir.glob("*.csv")
-        if "english" in p.stem.lower()
-        or p.stem.lower().startswith(("en_", "en-"))
-        or p.stem.lower().endswith(("_en", "-en"))
-    ]
-    if len(matches) == 1:
-        return matches[0]
-
-    available = [p.name for p in sorted(transcribed_dir.glob("*.csv"))]
-    raise FileNotFoundError(
-        f"Could not uniquely identify the English transcript in {transcribed_dir}. "
-        f"Available CSVs: {available}. Pass --transcript explicitly."
-    )
-
-
 def clean_token(raw_text: str) -> str:
-    """Strip whitespace and surrounding punctuation from a Whisper transcript token."""
     if not isinstance(raw_text, str):
         return ""
     return raw_text.strip().strip(PUNCT_CHARS).strip()
 
 
 def annotate_with_stanza(df: pd.DataFrame, lang: str = "en") -> pd.DataFrame:
-    """
-    Run Stanza POS tagging and lemmatization with tokenize_pretokenized=True
-    so every valid word row maintains a strict 1-to-1 mapping with its timestamps.
-    """
     out = df.copy()
     out["clean_token"] = out["text"].apply(clean_token)
     out["is_word"] = out["clean_token"].str.len() > 0
@@ -109,18 +81,6 @@ def main() -> None:
         description="Extract English lexical complexity and concreteness features."
     )
     parser.add_argument(
-        "--transcript",
-        type=Path,
-        default=None,
-        help="Path to English transcript CSV (auto-detected in transcribed/ if omitted).",
-    )
-    parser.add_argument(
-        "--norms",
-        type=Path,
-        default=EN_NORMS_PATH,
-        help=f"Path to Brysbaert concreteness file (default: {EN_NORMS_PATH}).",
-    )
-    parser.add_argument(
         "--out-dir",
         type=Path,
         default=Path("outputs/features"),
@@ -134,30 +94,24 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    transcript_path = args.transcript or find_english_transcript(Path("transcribed"))
-    if not transcript_path.exists():
-        raise FileNotFoundError(f"Transcript not found: {transcript_path}")
-    if not args.norms.exists():
-        raise FileNotFoundError(f"Brysbaert norms file not found at: {args.norms.resolve()}")
-
-    print(f"Loading transcript: {transcript_path}")
-    df = pd.read_csv(transcript_path)
+    print(f"Loading transcript: {TRANSCRIPT_PATH}")
+    df = pd.read_csv(TRANSCRIPT_PATH)
 
     print("Running Stanza POS tagging & lemmatization...")
     df = annotate_with_stanza(df, lang="en")
 
-    print("Computing lexical complexity metrics (wordfreq + MATTR + entropy)...")
+    print("Computing lexical complexity metrics...")
     df = compute_word_complexity(df, lang="en")
 
-    print(f"Loading Brysbaert concreteness norms from: {args.norms}")
-    norms = load_brysbaert_norms(args.norms)
-    df = compute_word_concreteness(df, norms)
+    print(f"Loading English norms: {EN_NORMS_PATH}")
+    norms = load_brysbaert_norms(EN_NORMS_PATH)
+    df = compute_word_concreteness_native(df, norms, prefix="conc")
 
     passage_summary = {
         "language": "en",
-        "transcript_file": transcript_path.name,
+        "transcript_file": TRANSCRIPT_PATH.name,
         **summarize_passage_complexity(df, mattr_window=args.mattr_window),
-        **summarize_passage_concreteness(df),
+        **summarize_passage_concreteness(df, prefix="conc"),
     }
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -172,10 +126,7 @@ def main() -> None:
 
     print("\n--- Passage Summary (English) ---")
     for k, v in passage_summary.items():
-        if isinstance(v, float):
-            print(f"  {k}: {v:.4f}")
-        else:
-            print(f"  {k}: {v}")
+        print(f"  {k}: {v:.4f}" if isinstance(v, float) else f"  {k}: {v}")
     print(f"\nSaved word-level features to: {word_out_path}")
     print(f"Saved passage summary to:     {summary_json_path}")
 

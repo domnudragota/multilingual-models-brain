@@ -1,0 +1,4 @@
+language_code,original_rows,eligible_source_rows,parsed_lexical_words,sentences,source_character_coverage,approximate_timing_words,transcript_sha256
+ro,764,666,664,50,1.0,153,094ba8762b0d5498c93343528339e8debd31f5971a5c64674aab8d497d7cd741
+fr,760,760,781,67,1.0,252,f1ed3658bb9d05790e4de7a364c4df5810df7bde21f35675ca7a09db9ee3f0c0
+es,738,576,591,39,1.0,150,687246d6566c20acf45c8f74eb4434e426d55386a556847b6b05ad7128dcc1bd

@@ -1,0 +1,21 @@
+{
+  "reviewer": "AI assistant",
+  "independent_human_gold": false,
+  "etymology": {
+    "rejected_for_project_definition": 5,
+    "supported_by_resource_etymology": 38,
+    "uncertain": 17
+  },
+  "sampled_concept_context": {
+    "mismatch": 28,
+    "plausible": 14,
+    "uncertain": 11,
+    "mixed": 7
+  },
+  "syntax": {
+    "plausible": 4,
+    "likely_error": 7,
+    "uncertain": 4
+  },
+  "numeric_consistency_checks": "passed for all 15 segments"
+}

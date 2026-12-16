@@ -1,0 +1,13 @@
+{
+  "stanza_version": "1.15.1",
+  "torch_version": "2.7.1+cpu",
+  "cognet_sha256": "ca57faac1f1d4230bdc1383a77eec2023a515b37ac758cbabb4db77844834c58",
+  "languages": [
+    "ro",
+    "fr",
+    "es"
+  ],
+  "scan_seconds": 260,
+  "tr_seconds": 2,
+  "interpretation": "Retrospective full-sentence parses; no HRF convolution, neural fitting or human validation."
+}

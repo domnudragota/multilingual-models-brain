@@ -1,0 +1,157 @@
+language_code,sentence_id,text,start,end,lexical_words,mean_dependency_distance,max_tree_depth,subordinate_relations,final_sentence
+ro,0,Un arbust stufos de trandafiri se înălța aproape de intrarea în grădină.,0.36,4.08,12,1.8181818181818181,3,0,False
+ro,1,"Trandafirii înfloriseră albi, dar trei grădinari dădeau zor pe lângă arbus și vopseau florile în roșu.",4.48,10.38,16,2.1333333333333333,4,1,False
+ro,2,Alice-i se păru foarte ciudată treaba asta și se apropie să vadă mai de aproape ce făceau.,11.02,16.78,18,2.235294117647059,5,3,False
+ro,3,"Când ajunse alături de grădinari, îl auzi pe unul dintre ei zicând, ""- Fii atent, cinci, uite cum m-ai vopsit cu vopsea!""",17.34,25.58,22,2.8095238095238093,4,3,False
+ro,4,"""- Nu-s eu de vină"", răspunse cinci morocănos.",26.38,29.0,8,2,3,0,False
+ro,5,"""- Șapte m-a lovit peste cot!""",29.36,30.82,6,1.8,2,0,False
+ro,6,"Șapte ridică ochii și spuse, ""- Așa, cinci, dă mereu vina pe alții!""",31.68,35.76,12,2.090909090909091,3,0,False
+ro,7,"""- Tu mai bine să taci"", spuse cinci.",36.68,38.7,7,1.6666666666666667,2,1,False
+ro,8,"""- Ieri am auzit o peregină spunând că ai meritat să ți se taie capul.""",39.04,42.7,14,2,4,3,False
+ro,9,"""- Dar ce-au făcut?"", întrebă cel ce vorbise întâi.",43.3,45.9,9,1.5,4,1,False
+ro,10,"""- Asta nu te privește, doi"", îl repezi șapte.",46.24,49.46,8,1.7142857142857142,2,0,False
+ro,11,"""- Vă-l privește"", zise cinci.",50.0,51.92,5,1.25,2,0,False
+ro,12,"""- Și să-ți spun, ea a dus bucătăresei în loc de ceapă, cepe de la lele.""",52.72,58.14,16,2.3333333333333335,4,0,False
+ro,13,"Șaptea zvârli pensula jos și tocmai striga, ""- Așa, nedreptate mai rar!""",58.44,63.18,11,2.2,4,0,False
+ro,14,"Când din întâmplare dete cu ochii de Alice, care stătea și observa.",64.18,67.68,12,1.6363636363636365,5,1,False
+ro,15,"În clip acela se opri, ceilalți se întoarseră și o văzură și ei și toți îi făcură o plecăciune adâncă.",68.48,74.22,20,2.4210526315789473,3,0,False
+ro,16,"""- Vreți să fiți așa de bun și să-mi spuneți de ce vopsiți trantafirii?"", întrebă Alice cu oarecare sfială.",75.16,80.68,19,3,5,2,False
+ro,17,"Cinci și șapte nu ziseră nimic, ci priviră spre doi.",81.42,84.64,10,1.7777777777777777,3,0,False
+ro,18,"Doi început cu glas căzut, ca și cum i-ar fi fost teamă să nu-l vadă cineva.",85.02,89.36,18,2.7058823529411766,3,2,False
+ro,19,"""- Știți, domnișoară, de fapt în locul ăsta trebuia să fie o tufă de trantafir roșii, iar noi din greșeală am sădit un trantafir alb și dacă descuperă regina boroboanță asta, pune să ne taie capul la toți, așa că încercăm și noi să facem ce putem înainte să vină dânsa.""",90.18,108.74,50,3.142857142857143,7,7,False
+ro,20,"Chiar atunci cinci, care își plimba îngrijorat privirele prin grădină, exclamă, ""- Regina, regina!""",109.74,115.22,13,2.8333333333333335,4,1,False
+ro,21,Și într-o clipă cei trei grădinari se aruncară cu fața la pământ.,116.0,119.36,13,2.4166666666666665,3,0,False
+ro,22,"Se auzit tropul de pași, se apropia alaiul reginei.",119.54,122.66,9,1.625,3,0,False
+ro,23,"Alice întoarse capul, foarte curioasă să o vadă.",123.18,125.96,8,1.7142857142857142,3,2,False
+ro,24,"În fruntea alaiului pășau zece oșteni, purtând hale brade în formă de trefle, aveau aceeași înfățișare ca și cei trei grădinari, lunguieți și turtiți, iar mâinile și picioarele le țineau întinse spre cele patru colțuri.",126.58,142.4,35,2.8823529411764706,6,2,False
+ro,25,Urmară zece curteni.,145.0,146.76,3,1.5,2,0,False
+ro,26,În loc de diamante purtau presărate pești peste tot veșmântul carouri.,146.86,153.8,11,1.9,3,0,False
+ro,27,Ca și oștenii treceau doi câte doi.,154.46,156.64,7,1.3333333333333333,3,0,False
+ro,28,"După ei veneau copiii, perechi regale.",157.28,160.18,6,1,3,0,False
+ro,29,"Erau zece la număr și drăguții de ei țăpăiau voioși, ținându-se de mână.",160.44,165.7,14,2.3846153846153846,4,2,False
+ro,30,"Doi câte doi, toți erau împodobiți cu inimi.",167.58,170.64,8,2,3,0,False
+ro,31,"Urmau oaspeții, cei mai mulți dintre ei, regi și regine.",170.92,174.64,10,1.5555555555555556,6,0,False
+ro,32,"Printre dânsii, Alice îl recunoscu pe iepurele alb.",175.06,178.04,8,1.5714285714285714,2,0,False
+ro,33,"Era plin de neastâmpăr, vorbea pripit și zâmbea la orice spunea.",178.32,182.6,11,2,4,1,False
+ro,34,"Trecu pe lângă ea, fără să o observe.",183.1,184.9,8,2.7142857142857144,3,1,False
+ro,35,"În urma acestora venea fantele de cupă, purtând coroana regelui pe o pernă de catifea purpurie.",185.92,192.1,16,1.7333333333333334,4,1,False
+ro,36,"Tot acest măreț ala i fu încheiat de regele și regina de cupă, împodobiți de sus până jos cu inimi.",192.98,198.94,20,2.0526315789473686,4,1,False
+ro,37,"Alice se întrebă dacă nu cumva s-ar cuveni să stea și ea cu fața la pământ, că cei trei grădinari, dar nu și-amintea să fie auzit că asta e obligatoriu când aseși la o paradă.",199.54,210.78,37,2.8055555555555554,7,5,False
+ro,38,"Și apoi își zicea ea la ce folos toată parada, dacă lumea trebuie să stea cu fața la pământ și să n-o vadă.",211.06,217.14,24,2.8260869565217392,4,2,False
+ro,39,Așa că rămase unde se găsea și așteptă.,217.74,220.64,8,1.7142857142857142,3,1,False
+ro,40,"Când alaia îl trecu prin fața Alicei, cu toții se opriră și se uitară la ea, iar regina întrebă cu asprime.",221.46,227.34,21,2.3,4,1,False
+ro,41,– Asta cine e?,227.56,228.82,3,1.5,1,0,False
+ro,42,"Pe fantele de cupă îl întrebase, dar el, drept răspuns, făcu doar o plecăciune și zâmbi.",229.76,234.96,16,2.6666666666666665,3,0,False
+ro,43,"– Neghiobule, spuse regina, dând arțăgos capul pe spate, apoi întorcându-se către Alice.",235.54,240.54,13,2,5,1,False
+ro,44,"– Cum te numești, fetițo? –",241.02,243.16,4,1.3333333333333333,1,0,False
+ro,45,"Mă numesc Alice, cu voia majestății voastre, prostit însa foarte cuvincioasă, dar în gândul ei adăugă.",243.16,249.22,16,2.533333333333333,5,2,False
+ro,46,"– A, nu-s decât un pachet cu cărți de joc, la urma urmelor.",249.72,253.84,13,2.5833333333333335,3,0,False
+ro,47,– N-are de ce să-mi fie teamă de ei.,254.36,256.14,10,1.7777777777777777,3,1,False
+ro,48,– Și ăștia cine sunt?,257.38,258.36,4,1,2,0,False
+ro,49,"întrebă regina,",258.5,259.22,2,1,1,0,True
+fr,0,"« Appelez le premier témoin, dit le roi.",0.5,2.98,7,2.1666666666666665,3,0,False
+fr,1,"Le lapin blanc souffla trois fois dans sa trompette et cria, le premier témoin!",3.46,8.46,14,2.230769230769231,3,0,False
+fr,2,» Le premier témoin était le chapelier.,8.46,10.68,6,1.8,2,0,False
+fr,3,"Il arriva, tenant d'une main une tasse de thé et une tartine beurrée de l'autre.",11.72,15.76,17,2.0625,5,1,False
+fr,4,"« Pardonnez-moi d'avoir introduit ces objets, majesté, mais je n'avais pas tout à fait fini mon thé lorsqu'on m'a convoqué.",16.66,23.0,24,3.652173913043478,3,2,False
+fr,5,"» « Vous auriez dû avoir fini, dit le roi.",23.78,25.91,8,1.7142857142857142,3,1,False
+fr,6,Quand avez-vous commencé?,25.91,27.52,4,2,1,0,False
+fr,7,"» Le chapelier regarda le lièvre de Mars qu'il avait suivi dans la salle d'audience, bras dessus, bras dessous avec le loir.",27.52,35.0,23,2.090909090909091,6,1,False
+fr,8,"« Je crois bien que c'était le 14 mars, dit-il.",36.06,39.18,10,2.5,2,0,False
+fr,9,» « Le 15 rectifia le lièvre.,39.78,41.48,4,1.5,2,0,False
+fr,10,Le 16 corrigea le loir.,41.96,43.5,4,1.5,2,0,False
+fr,11,"Notez cela, ordonna le roi au juré.",44.2,46.24,8,2,3,0,False
+fr,12,"Ceci notèrent avec emproissement les trois dates sur leurs ardoises, puis enfirent la somme et convertirent le total en chilignes et en pinces.",46.86,55.56,23,2.3181818181818183,5,0,False
+fr,13,"« Enlevez votre chapeau, dit le roi au chapelier.",56.56,58.92,9,2.125,3,0,False
+fr,14,"Ce n'est pas le mien, répondit le chapelier.",59.42,61.82,9,2.375,3,0,False
+fr,15,« Volez!,62.44,63.2,1,,0,0,False
+fr,16,"s'exclama le roi en se tournant vers les jurés, qui rédigèrent aussitôt un rapport à ce propos.",63.2,68.14,18,2.0588235294117645,5,2,False
+fr,17,"« Je les garde chez moi pour les vendre, ajouta le chapelier en guise d'explication.",69.1,73.18,15,2.2142857142857144,4,1,False
+fr,18,Aucun d'entre eux n'est à moi.,73.58,74.84,8,2.142857142857143,4,0,False
+fr,19,Je suis chapelier.,75.18,76.1,3,1.5,1,0,False
+fr,20,"» À cet instant, la reine chaussa ses bicycles et dévisagea le chapelier, qui blémit et se mit à s'agiter nerveusement.",76.3,86.3,21,1.75,6,2,False
+fr,21,"« Faites votre disposition, dit le roi, et calmez-vous, ou je vous fais exécuter sur le champ.",87.48,92.22,17,2.9375,3,0,False
+fr,22,» Le témoin ne parut pas le moins du monde encouragé par ces paroles.,93.44,96.48,14,1.6923076923076923,5,1,False
+fr,23,"Il continua à danser d'un pied sur l'autre, en regardant la reine avec embarras.",97.0,101.26,16,2.2,4,2,False
+fr,24,"Dans son trouble, il croqua un grand morceau de sa tasse au lieu de mordre dans la tartine.",101.56,106.64,19,2.1666666666666665,4,1,False
+fr,25,"À ce moment-là, Alice éprouva une curieuse sensation qui l'intrigua fort jusqu'à ce qu'elle en devienne la cause.",107.52,113.56,22,2.0476190476190474,6,3,False
+fr,26,Elle recommençait à grandir et elle crut d'abord qu'elle devrait se lever et quitter la salle.,114.52,119.1,18,1.8235294117647058,6,3,False
+fr,27,"Mais à la réflexion, elle décida de rester où elle était tant qu'elle aurait assez de place.",119.64,124.66,18,2.1176470588235294,5,3,False
+fr,28,"« J'aimerais que vous arrêtiez de me pousser comme ça, dit le loir qui était assis à côté d'elle.",125.32,129.4,20,2.1052631578947367,6,3,False
+fr,29,Je peux à peine respirer.,129.74,130.94,5,1.5,2,1,False
+fr,30,"« C'est plus fort que moi, dit très humblement Alice.",131.42,133.6,10,2.111111111111111,3,0,False
+fr,31,Je grandis.,134.08,134.7,2,1,1,0,False
+fr,32,"» « Vous n'avez pas le droit de grandir ici, répliqua le loir.",135.2,138.1,12,2,3,1,False
+fr,33,"« Ne dites pas de bêtises, s'en ardit Alice.",138.72,140.9,9,2,2,0,False
+fr,34,"Vous savez bien que vous grandissez, vous aussi.",141.26,143.1,8,2.142857142857143,2,1,False
+fr,35,"« Oui, mais je grandis à un rythme raisonnable et pas de cette manière ridicule.",143.76,148.22,14,2.3076923076923075,3,0,False
+fr,36,"» Le loir se leva, très fâché, et partit s'installer à l'autre bout de la salle.",149.76,152.94,17,1.9375,5,2,False
+fr,37,"Pendant tout ce temps, la reine n'avait pas cessé de dévisager le chapelier.",153.64,157.22,14,2.230769230769231,3,1,False
+fr,38,"Alors que le loir traversait le tribunal, elle ordonna à l'un des huissiers « Apportez-moi la liste des chanteurs du dernier concert.",158.02,165.52,26,2.2,5,1,False
+fr,39,» Et le malheureux chapelier frémit tellement qu'ils ont perdu ses deux chaussures.,166.06,170.12,13,2.1666666666666665,3,1,False
+fr,40,"« Faites votre disposition, répéta le roi avec colère, sinon je vous fais exécuter, que vous vous calmiez ou pas.",170.74,177.08,19,2.7222222222222223,4,0,False
+fr,41,"« Je suis un pauvre homme, majesté, dit le chapelier d'une voix tremblante.",177.68,181.6,13,2.0833333333333335,3,1,False
+fr,42,Je n'avais pas encore commencé mon thé.,182.18,183.74,8,2.5714285714285716,2,0,False
+fr,43,"C'était il n'y a pas plus d'une semaine, et comme les tartines beurrées sont de plus en plus minces, et le teintement du thé…",184.24,190.68,28,3.3703703703703702,4,0,False
+fr,44,« Le teintement de quoi?,191.3,192.88,4,1.3333333333333333,2,0,False
+fr,45,s'exclama le roi.,192.88,193.82,4,1.3333333333333333,2,0,False
+fr,46,"« Je vous assure, tout a commencé par le thé, répondit le chapelier.",193.82,197.4,12,2.272727272727273,3,0,False
+fr,47,"« Bien sûr que teintement commence par un thé, fit sèchement le roi.",197.92,201.92,12,2.090909090909091,3,1,False
+fr,48,Me prenez-vous pour un imbécile?,202.3,204.02,6,1.8,2,0,False
+fr,49,Continuez.,204.02,204.62,1,,0,0,False
+fr,50,"« Je suis un pauvre homme, poursuivit le chapelier.",205.36,207.5,8,2,3,0,False
+fr,51,"Après ça, la plupart des choses se sont mises à teinter, sauf que le lièvre de Mars a dit…",207.86,212.36,20,2.8947368421052633,4,2,False
+fr,52,"« Je n'ai rien dit, interrompit vivement le lièvre.",212.66,214.98,9,2,3,0,False
+fr,53,"« Si, fit le chapelier.",215.2,216.48,4,1.3333333333333333,2,0,False
+fr,54,"« Non, protesta le lièvre.",216.82,218.2,4,1.3333333333333333,2,0,False
+fr,55,"« Il nie, dit le roi.",218.72,219.88,5,1.25,3,0,False
+fr,56,Laissons ce point de côté.,220.16,221.26,5,1.5,3,0,False
+fr,57,"« Eh bien, en tout cas, le loir a dit…",221.68,223.62,9,3.25,2,0,False
+fr,58,"Le chapelier se tourna, inquiet de voir s'il allait encore être démenti, mais le loir ne démentit rien, puisqu'il dormait profondément.",224.18,231.76,23,2.272727272727273,5,5,False
+fr,59,"« Après ça, continua le chapelier, j'ai coupé d'autres tartines brûlées.",232.46,236.58,12,1.8181818181818181,3,1,False
+fr,60,« Mais qu'a dit le loir?,237.38,240.78,6,1.8,2,0,False
+fr,61,demanda l'un des jurés.,240.78,241.82,6,1.8,3,0,False
+fr,62,"« Je ne m'en souviens pas, dit le chapelier.",242.16,243.82,9,2,3,0,False
+fr,63,"« Vous devez vous en souvenir, fit observer le roi, sinon je vous fais exécuter.",244.64,248.86,14,2.923076923076923,3,1,False
+fr,64,L'infortuné chapelier lâcha sa tasse et sa tartine pour mettre un genou à terre.,249.6,254.24,15,2.0714285714285716,3,1,False
+fr,65,"« Je suis un pauvre homme, majesté.",254.78,256.68,6,2.2,1,0,False
+fr,66,"« Vous êtes surtout un pauvre rateur, dit le roi.",257.14,259.46,9,2.375,3,0,True
+es,0,Junto a la entrada del jardín había un gran rosal.,0.0,4.3,11,2.1,3,0,False
+es,1,"Las rosas que crecían en él eran blancas, pero había tres jardineros afanosamente ocupados en pintarlas de rojo.",4.9,12.82,19,1.7222222222222223,6,2,False
+es,2,"A Alicia le pareció esto muy extraño, y se acercó a observar.",13.76,18.4,12,1.8181818181818181,3,1,False
+es,3,"Cuando llegaba junto a ellos, oyó que uno decía, ¡Ten cuidado, Cinco! ¡Me estás salpicando de pintura! ¡Ha sido sin querer! dijo el Cinco, en tono malhumorado.",19.08,30.94,27,2.5384615384615383,6,7,False
+es,4,¡Me ha dado un codazo el siete!,31.68,33.12,7,1.8333333333333333,2,0,False
+es,5,"A lo cual el Siete alzó los ojos y dijo, ¡Eso es, Cinco!",34.14,38.86,13,1.8333333333333333,3,1,False
+es,6,Siempre echando la culpa a los demás.,39.3,41.22,7,2,2,0,False
+es,7,¡Tú es mejor que no hables! dijo el Cinco.,42.34,45.06,9,2,3,2,False
+es,8,Ayer mismo oí decirle a la reina que merecías que te cortaran la cabeza.,45.66,50.08,15,2,5,3,False
+es,9,¿Por qué? dijo el que había hablado primero.,51.3,54.0,8,1.8571428571428572,2,1,False
+es,10,"Eso a ti no te importa, Dos, dijo el Siete.",54.92,57.5,10,2,3,1,False
+es,11,"Sí, sí que le importa, dijo el Cinco, y se lo voy a decir.",58.26,62.0,14,2.230769230769231,4,4,False
+es,12,Fue por llevarle a la cocinera bulbos de tulipán en vez de cebollas.,62.56,67.48,14,2.4615384615384617,4,1,False
+es,13,"El Siete tiró la brocha al suelo, y no había hecho más que empezar a decir, Bueno, de todas las injusticias.",68.88,76.54,22,2.2857142857142856,5,2,False
+es,14,"Cuando sus ojos repararon en Alicia, que les estaba observando, y se cayó de repente.",77.52,83.78,15,2.357142857142857,4,2,False
+es,15,"Los otros se volvieron también, y los tres hicieron una profunda reverencia.",85.0,90.38,12,1.9090909090909092,3,0,False
+es,16,"Por favor, ¿me podrías decir, dijo Alicia con cierta timidez, ¿Por qué estáis pintando esas rosas?",91.36,98.72,16,2.1333333333333333,3,1,False
+es,17,"El Cinco y el Siete no dijeron nada, pero miraron al Dos, y el Dos empezó en voz baja, Pues, verás, señorita, la verdad es que aquí tenía que haber un rosal rojo, y pusimos uno blanco por equivocación, y si la reina llegase a descubrirlo, nos mandaría a cortar a todos la cabeza.",100.16,121.72,56,3.290909090909091,6,6,False
+es,18,"Así que, como ve, señorita, hacemos lo que podemos antes de que llegue para...",122.32,128.36,14,1.8461538461538463,3,2,False
+es,19,"En ese momento, el Cinco, que había estado mirando con inquietud hacia el otro lado del jardín, gritó, ¡La reina! ¡La reina! ¡La reina!",129.32,138.64,25,3.25,5,1,False
+es,20,Y los tres jardineros se echaron instantáneamente al suelo boca abajo.,139.5,143.98,12,2.272727272727273,2,0,False
+es,21,"Sollo un rumor de numerosos pasos, y Alicia se volvió a mirar deseosa de ver a la reina.",145.0,151.14,18,2.2941176470588234,5,2,False
+es,22,"Primero llegaron diez soldados, portando clavas.",152.44,155.48,6,1.6,2,1,False
+es,23,"Tenían la misma forma que los jardineros, plana y rectangular, con las manos y los pies en las esquinas.",156.42,163.16,19,2.2222222222222223,5,0,False
+es,24,"A continuación, les seguían diez cortesanos, todos adornados con diamantes.",163.84,169.3,10,1.4444444444444444,4,1,False
+es,25,"Marchaban de dos en dos, igual que los soldados.",170.02,172.48,9,2.375,3,0,False
+es,26,Detrás de ellos venían los infantes reales.,173.84,175.52,7,1.3333333333333333,3,0,False
+es,27,"Eran diez, y las criaturas iban saltando alegremente, cogidas de la mano por parejas, todos adornados con corazones.",177.0,185.48,18,1.9411764705882353,6,3,False
+es,28,"Después venían los invitados, reyes y reinas en su mayoría, entre los que Alicia reconoció el conejo blanco.",186.96,194.48,18,2.411764705882353,4,1,False
+es,29,"Hablaba de manera nerviosa y atropellada, y sonreía a cuanto le decían, y pasó sin reparar en ella.",195.76,203.52,18,2.5294117647058822,4,2,False
+es,30,"A continuación, marchaba la jota de corazones, llevando la corona del rey sobre un cojín de terciopelo rojo.",204.5,212.38,19,2.0555555555555554,4,1,False
+es,31,"Y al final de este brillante cortejo, iban... ¡y la reina de corazones!",212.86,217.92,14,2.6923076923076925,3,0,False
+es,32,"Alicia no sabía si tumbarse boca abajo, como los tres jardineros, pero no recordaba haber oído hablar de semejante norma en los desfiles.",219.2,229.82,24,2.4782608695652173,5,3,False
+es,33,"Y además, ¿de qué servirá hacer un desfile? pensó.",230.6,234.82,9,2.125,4,2,False
+es,34,Si la gente tuviera que tumbarse boca abajo y no pudiese verlo.,235.2,238.74,14,2.1538461538461537,3,0,False
+es,35,Así que se quedó de pie y esperó.,239.74,241.94,8,1.8571428571428572,2,0,False
+es,36,"Cuando la comitiva llegó a la altura de Alicia, se detuvieron todos y se quedaron mirándola.",242.56,248.86,17,2,4,2,False
+es,37,"Y dijo la reina con severidad, ¿Quién es esta?",249.72,253.24,9,2.375,2,1,False
+es,38,"Se lo preguntó a la jota de corazones, que se limitó a hacer una reverencia y",254.16,259.92,16,2.066666666666667,5,2,True
